@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Payment (demo) · Brew &amp; Bean Coffee Co.</title>
+<style>body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#f6f1ea;color:#2b1d14;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.card{background:#fff;border-radius:16px;box-shadow:0 6px 30px rgba(0,0,0,.08);padding:32px 28px;max-width:420px;margin:16px}
+h1{font-size:22px;margin:0 0 8px}p{line-height:1.5;color:#5a4a3f}.tag{display:inline-block;background:#fde68a;border-radius:20px;padding:3px 10px;font-size:13px;font-weight:600}
+code{background:#f3ece4;padding:2px 6px;border-radius:6px}</style></head>
+<body><div class="card"><span class="tag">Demo store</span>
+<h1>Payment for order <code id="o">your order</code></h1>
+<p>This is a portfolio demo, so no payment is taken and nothing ships.</p>
+<p>In a real store this link opens the shop's checkout (for example a Stripe or Shopify payment link) for the exact total the WhatsApp assistant confirmed.</p>
+<p><a href="/">Back to the Brew &amp; Bean demo store</a></p></div>
+<script>const m=location.pathname.match(/\/pay\/(BB-\d+)/);if(m)document.getElementById('o').textContent=m[1];</script>
+</body></html>
