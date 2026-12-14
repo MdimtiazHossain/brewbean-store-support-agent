@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brew &amp; Bean Coffee Co. (demo store)</title>
+<link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+<style>
+:root{--bg:#f7f3ee;--ink:#2a1f1a;--muted:#7a6a60;--brand:#6b3f2a;--card:#fff;--line:#e8dfd6}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+.bar{background:var(--ink);color:#f3e9df;font-size:13px;text-align:center;padding:6px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:22px;letter-spacing:.3px}
+.logo span{color:var(--brand)}
+nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:15px}
+.hero{padding:56px 5vw 40px;max-width:1100px}
+.hero h1{font-size:44px;line-height:1.1;margin:0 0 12px}
+.hero p{color:var(--muted);max-width:560px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;padding:0 5vw 48px;max-width:1100px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.swatch{height:120px;border-radius:10px;margin-bottom:12px}
+.card h3{margin:0;font-size:17px}
+.card small{color:var(--muted);display:block}
+.price{font-weight:700;margin-top:8px}
+.oos{color:#a33;font-size:13px;font-weight:600}
+.demo{margin:0 5vw 40px;max-width:1100px;padding:16px 18px;border:1px dashed var(--brand);border-radius:12px;color:var(--muted);font-size:14px}
+.demo b{color:var(--ink)}
+footer{padding:24px 5vw;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+:root{--chat--color-primary:#6b3f2a;--chat--color-primary-shade-50:#5a3423;--chat--color-secondary:#2a1f1a;--chat--header--background:#2a1f1a}
+</style>
+</head>
+<body>
+<div class="bar">Free US shipping on orders over $45 · Roasted every Monday and Thursday</div>
+<header>
+  <div class="logo">Brew <span>&amp;</span> Bean</div>
+  <nav><a href="#">Coffee</a><a href="#">Equipment</a><a href="#">Bean Club</a><a href="#">Wholesale</a></nav>
+</header>
+<section class="hero">
+  <h1>Small-batch coffee,<br>roasted to order.</h1>
+  <p>Single origins and blends from Portland, Oregon. Questions about an order? Ask Bean, our assistant, in the chat bubble.</p>
+</section>
+<section class="grid">
+  <div class="card"><div class="swatch" style="background:#d9b38c"></div><h3>Ethiopia Yirgacheffe</h3><small>Light · jasmine, lemon, bergamot</small><div class="price">$19.50</div></div>
+  <div class="card"><div class="swatch" style="background:#a9744f"></div><h3>Colombia Huila</h3><small>Medium · caramel, red apple</small><div class="price">$17.00</div></div>
+  <div class="card"><div class="swatch" style="background:#7a4b33"></div><h3>Night Owl Espresso</h3><small>Medium-dark · dark chocolate, cherry</small><div class="price">$16.00</div></div>
+  <div class="card"><div class="swatch" style="background:#c99b75"></div><h3>Kenya Nyeri AA</h3><small>Light · blackcurrant, grapefruit</small><div class="price">$21.00 <span class="oos">Sold out</span></div></div>
+  <div class="card"><div class="swatch" style="background:#8f8a84"></div><h3>Mill Pro Grinder</h3><small>Electric flat burr, 60 settings</small><div class="price">$149.00</div></div>
+  <div class="card"><div class="swatch" style="background:#b9a48f"></div><h3>Pour-Over Starter Kit</h3><small>Dripper, filters, grinder, coffee</small><div class="price">$99.00</div></div>
+</section>
+<div class="demo"><b>Demo store.</b> Brew &amp; Bean is fictional, built to show an AI support agent. Try: "Where is order 1003? email olivia.brown@example.com", "Can I return a grinder?", "Is the Kenya in stock?", or "I want to talk to a person".</div>
+<footer>Brew &amp; Bean Coffee Co. · demo by Imtiaz H. · AI agent built with n8n + Claude</footer>
+
+<script type="module">
+  import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+  createChat({
+    // /chat is forwarded to n8n by nginx (see nginx.conf).
+    webhookUrl: '/chat',
+    initialMessages: ["Hi! I'm Bean, the Brew & Bean assistant.", "Ask me about our coffees, shipping, or your order (have your order number and email ready)."],
+    i18n: { en: { title: 'Bean · Brew & Bean support', subtitle: 'Usually replies in a few seconds', footer: '', getStarted: 'New conversation', inputPlaceholder: 'Type your question...', closeButtonTooltip: 'Close chat' } },
+  });
+</script>
+</body>
+</html>

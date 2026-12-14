@@ -1,0 +1,21 @@
+# Brew & Bean live demo: public link through a free Cloudflare quick tunnel.
+# Start:  docker compose up -d
+# Link:   docker compose logs cloudflared   (look for https://....trycloudflare.com)
+# Stop:   docker compose down
+services:
+  web:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:8788:80"   # local check: http://localhost:8788 (also used by the no-Docker tunnel fallback)
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    command: tunnel --no-autoupdate --url http://web:80
+    depends_on:
+      - web
+    restart: unless-stopped
