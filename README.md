@@ -1,8 +1,12 @@
 # Brew & Bean: AI customer support agent for an online store
 
-An AI support agent for a (fictional) online coffee store. It answers product and policy questions, looks up real orders safely, and hands anything it can't solve to a human with a ticket and an instant team alert.
+> **For store owners:** a chat assistant that answers product, shipping and order questions in about 2 seconds, day or night, and passes anything tricky to you with a ticket and a Telegram alert.
+>
+> **Tested:** 49/50 fully correct, 1 partial, 0 crashes on a 50-question test set (13 Dec 2026), median reply 2.1 s · **Built with:** n8n, Claude, n8n Data Tables, Telegram
 
-**Test score: 49 of 50 test questions fully correct, 1 partial, 0 crashes (run of 13 Dec 2026, Claude Haiku). Median reply time 2.1 s**
+![Live chat demo: order status, then a damaged item that opens a ticket](brewbean-support-demo.gif)
+
+An AI support agent for a (fictional) online coffee store. It answers product and policy questions, looks up real orders safely, and hands anything it can't solve to a human with a ticket and an instant team alert.
 
 ## What it does
 
@@ -76,3 +80,18 @@ All 7 tickets in run 2 had a sensible category and priority, and all 60 workflow
 ## Swapping in a real store
 
 `get_order` and `list_products` read n8n Data Tables here. For a real client they become a Shopify or WooCommerce API node with the same inputs, so the agent and its prompt don't change.
+
+---
+
+### Part of the Brew & Bean AI toolkit
+
+Four AI agents built around one demo online store. All data is made up; every score comes from a test set in the repo.
+
+| Project | What it does for a store owner |
+| --- | --- |
+| [Store support agent](https://github.com/MdimtiazHossain/brewbean-store-support-agent) | Answers customers 24/7, looks up orders safely, hands hard cases to a person |
+| [Wholesale lead agent](https://github.com/MdimtiazHossain/brewbean-wholesale-lead-agent) | Sorts wholesale inquiries, prices them, drafts replies you approve |
+| [Supplier invoice agent](https://github.com/MdimtiazHossain/brewbean-supplier-invoice-agent) | Reads supplier invoices, catches overcharges and duplicates before you pay |
+| [Store assistant for Claude (MCP)](https://github.com/MdimtiazHossain/brewbean-store-mcp) | Ask Claude about orders, stock and sales in plain English |
+
+Want one of these for your store? Contact Imtiaz H. on Upwork or Fiverr.
