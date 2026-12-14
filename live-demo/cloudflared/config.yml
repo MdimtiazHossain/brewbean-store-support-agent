@@ -1,0 +1,7 @@
+# Fixed link: demo.askmih.com -> the nginx container (only / , /chat and /whatsapp are public)
+tunnel: brewbean-demo
+credentials-file: /etc/cloudflared/creds/tunnel.json
+ingress:
+  - hostname: demo.askmih.com
+    service: http://web:80
+  - service: http_status:404

@@ -1,6 +1,6 @@
-# Brew & Bean live demo: public link through a free Cloudflare quick tunnel.
-# Start:  docker compose up -d
-# Link:   docker compose logs cloudflared   (look for https://....trycloudflare.com)
+# Brew & Bean live demo, made public through a free Cloudflare tunnel.
+# Fixed link (https://demo.askmih.com):  docker compose -f docker-compose.yml -f docker-compose.fixed.yml up -d
+# Quick test link instead (changes on every restart):  docker compose up -d, then docker compose logs cloudflared
 # Stop:   docker compose down
 services:
   web:

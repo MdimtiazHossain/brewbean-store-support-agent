@@ -1,5 +1,7 @@
 # Brew & Bean: AI customer support agent for an online store
 
+**Live demo:** https://demo.askmih.com (try the chat, bottom right)
+
 > **For store owners:** a chat assistant that answers product, shipping and order questions in about 2 seconds, day or night, and passes anything tricky to you with a ticket and a Telegram alert.
 >
 > **Tested:** 49/50 fully correct, 1 partial, 0 crashes on a 50-question test set (13 Dec 2026), median reply 2.1 s · **Built with:** n8n, Claude, n8n Data Tables, Telegram
@@ -75,7 +77,7 @@ All 7 tickets in run 2 had a sensible category and priority, and all 60 workflow
 - `data/test-set.csv`: the 50 test questions; `data/test-results-*.csv`: answers from each run
 - `demo-store.html`: demo shop page with the chat bubble
 - `brewbean-support-demo.gif`: short recording of the live chat (order status, then a damaged mug that opens a ticket)
-- `live-demo/`: Docker setup that puts the demo page and chat online through a free Cloudflare tunnel, exposing nothing else from n8n (rate-limited per visitor)
+- `live-demo/`: Docker setup that puts the demo page and chat online at https://demo.askmih.com through a free Cloudflare tunnel (runs from the owner's PC, so it is online when that PC is on), exposing nothing else from n8n (rate-limited per visitor)
 
 ## Swapping in a real store
 
